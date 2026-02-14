@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estado de Situacion Financiera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Space+Grotesk:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Contabilidad</p>
+          <h1>Balance General Interactivo</h1>
+          <p class="subhead">
+            Registra cargos y abonos y genera un estado de situacion financiera
+            basado en transacciones contables basicas.
+          </p>
+        </div>
+        <div class="meta-card">
+          <label>
+            Empresa
+            <input id="companyName" type="text" value="Empresa Ejemplo" />
+          </label>
+          <label>
+            Fecha
+            <input id="reportDate" type="date" />
+          </label>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <h2>Registro de transacciones</h2>
+          <div class="tabs">
+            <button class="tab active" data-tab="templates">Plantillas</button>
+            <button class="tab" data-tab="manual">Entrada manual</button>
+          </div>
+
+          <div id="templates" class="tab-panel active">
+            <form id="templateForm" class="form">
+              <label>
+                Tipo de transaccion
+                <select id="transactionType" required>
+                  <option value="apertura">1. Asiento de apertura</option>
+                  <option value="compra-efectivo">2. Compra en efectivo</option>
+                  <option value="compra-credito">3. Compra a credito</option>
+                  <option value="compra-combinada">
+                    4. Compra en efectivo y a credito
+                  </option>
+                  <option value="anticipo-clientes">5. Anticipo de clientes</option>
+                  <option value="papeleria">6. Compra de papeleria</option>
+                  <option value="rentas-anticipadas">
+                    7. Rentas pagadas por anticipado
+                  </option>
+                </select>
+              </label>
+
+              <div id="templateFields" class="grid"></div>
+              <div id="invoicePreview" class="invoice hidden" aria-live="polite"></div>
+              <div class="actions">
+                <button type="submit">Agregar transaccion</button>
+                <p id="templateError" class="error"></p>
+              </div>
+            </form>
+          </div>
+
+          <div id="manual" class="tab-panel">
+            <form id="manualForm" class="form">
+              <label>
+                Descripcion
+                <input id="manualDescription" type="text" required />
+              </label>
+              <div class="manual-table">
+                <div class="manual-header">
+                  <span>Cuenta</span>
+                  <span>Tipo</span>
+                  <span>Monto</span>
+                  <span></span>
+                </div>
+                <div id="manualLines" class="manual-lines"></div>
+                <button type="button" id="addLine">Agregar linea</button>
+              </div>
+              <div class="totals">
+                <span>Cargos: <strong id="debitTotal">0</strong></span>
+                <span>Abonos: <strong id="creditTotal">0</strong></span>
+              </div>
+              <div class="actions">
+                <button type="submit">Registrar asiento</button>
+                <p id="manualError" class="error"></p>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Movimientos registrados</h2>
+          <div id="entryList" class="entry-list"></div>
+        </section>
+
+        <section class="panel balance">
+          <h2>Estado de situacion financiera</h2>
+          <div id="balanceHeader" class="balance-header"></div>
+          <div id="balanceBody" class="balance-body"></div>
+          <div id="balanceFooter" class="balance-footer"></div>
+          <div class="balance-signatures">
+            <div class="signature-box">
+              <div class="signature-title">Elaborado por:</div>
+              <div class="signature-line"></div>
+              <input
+                class="signature-input"
+                type="text"
+                placeholder="Nombre"
+              />
+            </div>
+            <div class="signature-box">
+              <div class="signature-title">Autorizado por:</div>
+              <div class="signature-line"></div>
+              <input
+                class="signature-input"
+                type="text"
+                placeholder="Nombre"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Catalogo de cuentas</h2>
+          <div id="accountCatalog" class="catalog"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/app.bundle.js"></script>
+  </body>
+</html>
